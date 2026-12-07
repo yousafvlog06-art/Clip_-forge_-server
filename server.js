@@ -50,7 +50,6 @@ app.get("/api/resolve", async (req, res) => {
       // This makes YouTube work like TikTok / 【entity-Facebook¦canonical_name=Facebook】 / 【entity-Instagram¦canonical_name=Instagram】.
       const isYouTube = /youtube\.com|youtu\.be|music\.youtube\.com/i.test(url);
       const args = ["--no-playlist", "--no-warnings", "--max-filesize", MAX_MB + "M",
-        "--impersonate", "chrome",
         "--force-ipv4", "--retries", "3", "--fragment-retries", "3",
         "--no-check-certificates", "--geo-bypass",
         "-f", `bv*[height<=${MAX_HEIGHT}][ext=mp4]/ba[ext=m4a]/b[height<=${MAX_HEIGHT}][ext=mp4]/b[height<=${MAX_HEIGHT}]/best`,
