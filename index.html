@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ClipForge – Video Clipping Studio</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d1519">
+<meta name="application-name" content="ClipForge">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ClipForge">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="description" content="ClipForge: cut clips from any video, in any size, with captions.">
+<meta property="og:title" content="ClipForge"><meta property="og:image" content="icons/icon-512.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+:root{--bg:#0d1519;--panel:#14212a;--panel2:#1a2b36;--line:#27394a;--tx:#e6eef0;--mut:#8ea3ae;--ac:#5eead4;--ac2:#ffb454;--bad:#ff6b6b;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef3f4;--panel:#fff;--panel2:#e4edef;--line:#c9d6db;--tx:#10222b;--mut:#587280;--ac:#0b8f84;--ac2:#b86a00;color-scheme:light}}
+:root[data-theme="light"]{--bg:#eef3f4;--panel:#fff;--panel2:#e4edef;--line:#c9d6db;--tx:#10222b;--mut:#587280;--ac:#0b8f84;--ac2:#b86a00;color-scheme:light}
+:root[data-theme="dark"]{--bg:#0d1519;--panel:#14212a;--panel2:#1a2b36;--line:#27394a;--tx:#e6eef0;--mut:#8ea3ae;--ac:#5eead4;--ac2:#ffb454;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 "Space Grotesk",system-ui,sans-serif;min-height:100vh}
+body[dir=rtl]{font-family:"Noto Naskh Arabic","Space Grotesk",serif;font-size:16px}
+header{display:flex;align-items:center;gap:12px;padding:12px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+.logo{font-weight:700;font-size:20px;letter-spacing:-.5px;display:flex;align-items:center;gap:8px}
+.logo i{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--ac),var(--ac2));display:inline-block;clip-path:polygon(0 0,100% 0,100% 70%,70% 100%,0 100%)}
+.sp{flex:1}
+button,select,input,textarea{font:inherit;color:var(--tx)}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--ac)}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+button.pri{background:var(--ac);color:#05231f;border-color:var(--ac);font-weight:700}
+button.sm{padding:4px 9px;font-size:13px}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+.hero{max-width:900px;margin:28px auto 8px;padding:0 20px}
+.hero h1{font-size:clamp(24px,4vw,38px);margin:0 0 6px;letter-spacing:-1px;line-height:1.15}
+.hero p{margin:0 0 14px;color:var(--mut)}
+.urlrow{display:flex;gap:8px;flex-wrap:wrap}.urlrow input{flex:1;min-width:200px;font-size:16px;padding:12px 14px}
+#plat{color:var(--ac2);font-size:13px;min-height:20px;margin-top:6px}
+.drop{margin-top:10px;border:1.5px dashed var(--line);border-radius:12px;padding:12px;text-align:center;color:var(--mut);cursor:pointer}
+.drop.on{border-color:var(--ac);color:var(--ac)}
+.ws{display:grid;grid-template-columns:260px 1fr 300px;gap:14px;padding:14px 20px 40px;max-width:1500px;margin:0 auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.stage{position:relative;background:#000;border-radius:10px;overflow:hidden;display:flex;justify-content:center;min-height:220px}
+video{max-width:100%;max-height:52vh;display:block}
+.tl{position:relative;height:54px;margin:14px 8px 6px;background:var(--panel2);border-radius:8px;cursor:pointer;touch-action:none}
+.sel{position:absolute;top:0;bottom:0;background:color-mix(in srgb,var(--ac) 28%,transparent);border-top:2px solid var(--ac);border-bottom:2px solid var(--ac)}
+.hd{position:absolute;top:-6px;bottom:-6px;width:14px;background:var(--ac);border-radius:5px;cursor:ew-resize;touch-action:none;margin-left:-7px}
+.hd.o{background:var(--ac2)}
+.ph{position:absolute;top:-4px;bottom:-4px;width:2px;background:#fff;pointer-events:none}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tm{font-variant-numeric:tabular-nums;color:var(--mut);font-size:13px}
+.clip{border:1px solid var(--line);border-radius:10px;padding:8px;margin-bottom:8px;background:var(--panel2)}
+.clip.act{border-color:var(--ac)}.clip input{padding:4px 8px;margin-bottom:6px}
+.lbl{font-size:13px;color:var(--mut);margin:10px 0 4px;display:block}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs{display:none;gap:6px;padding:0 20px;max-width:1500px;margin:10px auto 0}
+.tabs button.on{background:var(--ac);color:#05231f}
+#toasts{position:fixed;top:calc(70px + env(safe-area-inset-top,0px));inset-inline-end:16px;display:flex;flex-direction:column;gap:8px;z-index:20}
+.toast{background:var(--panel);border:1px solid var(--ac);padding:10px 14px;border-radius:10px;max-width:320px;box-shadow:0 8px 24px #0006}
+.toast.err{border-color:var(--bad)}
+progress{width:100%;accent-color:var(--ac)}
+.empty{color:var(--mut);font-size:13px;padding:8px}
+.note{font-size:12px;color:var(--mut);margin-top:10px}
+.hist a{display:block;color:var(--ac);font-size:13px;margin:3px 0;word-break:break-all}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px}
+@media(max-width:980px){.ws{grid-template-columns:1fr}.tabs{display:flex}.pane{display:none}.pane.on{display:block}}
+@media(min-width:981px){.pane{display:block!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo-icon.svg" alt="" width="30" height="30">ClipForge</div><div class="sp"></div>
+  <button id="bShort" class="sm" data-i="keys">Shortcuts</button>
+  <button id="bLang" class="sm">اردو</button>
+  <button id="bTheme" class="sm" data-i="theme">Theme</button>
+</header>
+
+<section class="hero">
+  <h1 data-i="h1">Cut the moment. Skip the editing suite.</h1>
+  <p data-i="sub">Load any video, mark the part you want, pick a size, export.</p>
+  <div class="urlrow">
+    <input id="url" placeholder="Paste a video link (YouTube, TikTok, Instagram, Facebook, MP4, HLS…)" data-ph="ph">
+    <button class="pri" id="bLoad" data-i="load">Load</button>
+  </div>
+  <div id="plat"></div>
+  <div id="ytPreview" class="card" hidden style="margin:12px 0;padding:12px">
+    <strong style="display:block;margin-bottom:9px">YouTube preview</strong>
+    <div style="position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden">
+      <iframe id="ytFrame" title="YouTube video preview" style="position:absolute;inset:0;width:100%;height:100%;border:0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen
+        referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    </div>
+    <p style="font-size:.9em;opacity:.8;margin:10px 0">To edit and export clips, upload the original video file you own or have permission to use.</p>
+    <a id="ytOpen" href="#" target="_blank" rel="noopener">Open on YouTube</a>
+  </div>
+  <div class="drop" id="drop"><span data-i="drop">Drop a video file here or click to choose</span><input type="file" id="file" accept="video/*" hidden></div>
+</section>
+
+<div class="tabs" id="tabs">
+  <button data-t="p2" class="on" data-i="tEdit">Editor</button><button data-t="p1" data-i="tClips">Clips</button><button data-t="p3" data-i="tOut">Output</button>
+</div>
+
+<main class="ws">
+  <aside class="card pane" id="p1">
+    <h3 data-i="clips">Clips</h3>
+    <div id="clips"><div class="empty" data-i="noClips">No clips yet. Load a video, then press Add clip.</div></div>
+    <div class="row"><button class="pri sm" id="bAdd" data-i="add">Add clip</button><button class="sm" id="bAll" data-i="expAll">Export all</button></div>
+    <h3 style="margin-top:16px" data-i="hist">Exports</h3>
+    <div class="hist" id="hist"><div class="empty" data-i="noHist">Nothing exported yet.</div></div>
+  </aside>
+
+  <section class="card pane on" id="p2">
+    <div class="stage"><video id="v" playsinline controls></video></div>
+    <div class="tl" id="tl"><div class="sel" id="sel"></div><div class="hd" id="hIn"></div><div class="hd o" id="hOut"></div><div class="ph" id="ph"></div></div>
+    <div class="row"><span class="tm" id="tmIn">In 0:00.0</span><span class="tm" id="tmOut">Out 0:00.0</span><span class="tm" id="tmLen"></span><span class="sp"></span><span class="tm" id="tmCur"></span></div>
+    <div class="row">
+      <button class="sm" id="bSetIn">[ In (I)</button><button class="sm" id="bSetOut">Out (O) ]</button>
+      <button class="sm" id="bBack">−1s</button><button class="sm" id="bFwd">+1s</button>
+      <button class="sm" id="bPrev" data-i="prev">Preview clip</button><button class="pri sm" id="bAddE">+ Add clip</button><button class="pri sm" id="bExpE">Export this clip</button>
+      <button class="sm" id="bL30">Last 30s</button><button class="sm" id="bL60">Last 1m</button><button class="sm" id="bL300">Last 5m</button>
+    </div>
+    <label class="lbl" data-i="caps">Captions (one per line; optional "seconds text", e.g. 2.5 Hello)</label>
+    <textarea id="caps" rows="4" dir="auto"></textarea>
+    <div class="row"><button class="sm" id="bAI" data-i="ai">AI captions (needs backend)</button></div>
+  </section>
+
+  <aside class="card pane" id="p3">
+    <h3 data-i="out">Output</h3>
+    <span class="lbl" data-i="size">Size</span>
+    <select id="ar"><option value="9:16">9:16 Shorts / Reels / TikTok</option><option value="1:1">1:1 Square</option><option value="4:5">4:5 Feed</option><option value="16:9">16:9 Landscape</option><option value="4:3">4:3</option><option value="21:9">21:9 Cinema</option></select>
+    <div class="g2">
+      <div><span class="lbl" data-i="res">Resolution</span><select id="res"><option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option></select></div>
+      <div><span class="lbl" data-i="fit">Framing</span><select id="fit"><option value="blur">Fit + blur</option><option value="fill">Fill / crop</option><option value="contain">Fit (black)</option></select></div>
+    </div>
+    <span class="lbl" data-i="cs">Caption style</span>
+    <div class="g2">
+      <select id="cst"><option value="bold">Bold</option><option value="box">Boxed</option><option value="neon">Neon</option><option value="min">Minimal</option></select>
+      <select id="cpos"><option value="b">Bottom</option><option value="m">Middle</option><option value="t">Top</option></select>
+    </div>
+    <div class="g2"><div><span class="lbl" data-i="csz">Size</span><input type="range" id="csz" min="3" max="12" value="6"></div><div><span class="lbl" data-i="ccol">Color</span><input type="color" id="ccol" value="#ffffff"></div></div>
+    <span class="lbl" data-i="wm">Watermark text</span><input id="wm" placeholder="@yourchannel">
+    <span class="lbl" data-i="vol">Audio</span><select id="aud"><option value="1">Keep audio</option><option value="0">Mute</option></select>
+    <div class="row" style="margin-top:14px"><button class="pri" id="bExp" data-i="exp">Export clip (WebM)</button></div>
+    <progress id="pg" value="0" max="1" hidden></progress>
+    <div class="note" data-i="note">Exports run in real time inside your browser. Platform links (YouTube, TikTok, Instagram, Facebook) need the backend URL below.</div>
+    <span class="lbl" data-i="be">Backend URL (yt-dlp + FFmpeg + Whisper)</span><input id="be" placeholder="https://your-server.example">
+    <div class="note" data-i="legal">Only clip content you own or have permission to use.</div>
+  </aside>
+</main>
+
+<dialog id="dlg"><b>Shortcuts</b><p>Space play/pause · I set in · O set out · ← → ±1s · A add clip</p><button id="dx">OK</button></dialog>
+<div id="toasts" aria-live="polite"></div>
+<canvas id="cv" hidden></canvas>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var v=$("v"),clips=[],cur=-1,dur=0,tin=0,tout=0,lang="en",exporting=false;
+var T={en:{h1:"Cut the moment. Skip the editing suite.",sub:"Load any video, mark the part you want, pick a size, export.",load:"Load",drop:"Drop a video file here or click to choose",clips:"Clips",add:"Add clip",expAll:"Export all",hist:"Exports",noClips:"No clips yet. Load a video, then press Add clip.",noHist:"Nothing exported yet.",prev:"Preview clip",caps:"Captions (one per line; optional \"seconds text\", e.g. 2.5 Hello)",ai:"AI captions (needs backend)",out:"Output",size:"Size",res:"Resolution",fit:"Framing",cs:"Caption style",csz:"Size",ccol:"Color",wm:"Watermark text",vol:"Audio",exp:"Export clip (WebM)",note:"Exports run in real time inside your browser. Platform links (YouTube, TikTok, Instagram, Facebook) need the backend URL below.",be:"Backend URL (yt-dlp + FFmpeg + Whisper)",legal:"Only clip content you own or have permission to use.",keys:"Shortcuts",theme:"Theme",tClips:"Clips",tEdit:"Editor",tOut:"Output",ph:"Paste a video link (YouTube, TikTok, Instagram, Facebook, MP4, HLS…)"},
+ur:{h1:"لمحہ کاٹیں، ایڈیٹنگ کا جھنجھٹ چھوڑیں۔",sub:"ویڈیو لوڈ کریں، حصہ منتخب کریں، سائز چنیں، ایکسپورٹ کریں۔",load:"لوڈ",drop:"ویڈیو فائل یہاں ڈالیں یا کلک کریں",clips:"کلپس",add:"کلپ شامل کریں",expAll:"سب ایکسپورٹ",hist:"ایکسپورٹس",noClips:"ابھی کوئی کلپ نہیں۔ ویڈیو لوڈ کر کے کلپ شامل کریں۔",noHist:"ابھی کچھ ایکسپورٹ نہیں ہوا۔",prev:"کلپ پیش نظارہ",caps:"کیپشنز (ہر سطر ایک؛ اختیاری: سیکنڈ اور متن، مثلاً 2.5 سلام)",ai:"AI کیپشنز (بیک اینڈ درکار)",out:"آؤٹ پٹ",size:"سائز",res:"ریزولوشن",fit:"فریمنگ",cs:"کیپشن اسٹائل",csz:"حجم",ccol:"رنگ",wm:"واٹر مارک",vol:"آڈیو",exp:"کلپ ایکسپورٹ (WebM)",note:"ایکسپورٹ آپ کے براؤزر میں ریئل ٹائم چلتا ہے۔ یوٹیوب، ٹک ٹاک، انسٹاگرام، فیس بک لنکس کے لیے نیچے بیک اینڈ URL چاہیے۔",be:"بیک اینڈ URL (yt-dlp + FFmpeg + Whisper)",legal:"صرف وہی مواد کاٹیں جس کے حقوق آپ کے پاس ہوں۔",keys:"شارٹ کٹس",theme:"تھیم",tClips:"کلپس",tEdit:"ایڈیٹر",tOut:"آؤٹ پٹ",ph:"ویڈیو لنک پیسٹ کریں"}};
+function tr(){var d=T[lang];document.querySelectorAll("[data-i]").forEach(function(e){if(d[e.dataset.i])e.textContent=d[e.dataset.i]});document.querySelectorAll("[data-ph]").forEach(function(e){e.placeholder=d[e.dataset.ph]});document.body.dir=lang==="ur"?"rtl":"ltr";$("bLang").textContent=lang==="ur"?"English":"اردو"}
+function toast(m,e){var t=document.createElement("div");t.className="toast"+(e?" err":"");t.textContent=m;$("toasts").appendChild(t);setTimeout(function(){t.remove()},4500)}
+function fmt(s){if(!isFinite(s))s=0;var m=Math.floor(s/60);return m+":"+(s-m*60).toFixed(1).padStart(4,"0")}
+function save(k,val){try{localStorage.setItem(k,val)}catch(e){}}
+function load(k){try{return localStorage.getItem(k)||""}catch(e){return ""}}
+$("be").value=load("cf_be");$("be").onchange=function(){save("cf_be",$("be").value.trim())};
+var th=load("cf_th");if(th)document.documentElement.dataset.theme=th;
+$("bTheme").onclick=function(){var r=document.documentElement,dark=getComputedStyle(r).colorScheme==="dark";r.dataset.theme=dark?"light":"dark";save("cf_th",r.dataset.theme)};
+$("bLang").onclick=function(){lang=lang==="en"?"ur":"en";tr();renderClips()};
+$("bShort").onclick=function(){$("dlg").showModal()};$("dx").onclick=function(){$("dlg").close()};
+document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function(){document.querySelectorAll("#tabs button").forEach(function(x){x.classList.toggle("on",x===b)});["p1","p2","p3"].forEach(function(p){$(p).classList.toggle("on",p===b.dataset.t)})}});
+
+/* ---------- loading ---------- */
+var PL=[["youtube.com|youtu.be","YouTube"],["tiktok.com","TikTok"],["instagram.com","Instagram"],["facebook.com|fb.watch","Facebook"],["twitter.com|x.com","X / Twitter"],["vimeo.com","Vimeo"]];
+function detect(u){for(var i=0;i<PL.length;i++)if(new RegExp(PL[i][0]).test(u))return PL[i][1];return /\.(mp4|webm|m3u8|mov|ogg)(\?|$)/i.test(u)?"Direct video":""}
+$("url").oninput=function(){var p=detect($("url").value);$("plat").textContent=p?"● "+p:""};
+function setSrc(src){$("ytPreview").hidden=true;$("ytFrame").src="";v.crossOrigin="anonymous";v.src=src;v.load()}
+function youtubeId(u){
+  try{
+    var x=new URL(u),h=x.hostname.replace(/^www\./,"");
+    if(h==="youtu.be")return x.pathname.split("/").filter(Boolean)[0]||"";
+    if(h==="youtube.com"||h==="m.youtube.com"||h==="music.youtube.com"){
+      if(x.pathname==="/watch")return x.searchParams.get("v")||"";
+      var m=x.pathname.match(/^\/(?:shorts|embed|live)\/([A-Za-z0-9_-]{6,})/);
+      return m?m[1]:"";
+    }
+  }catch(e){}
+  return "";
+}
+$("bLoad").onclick=async function(){
+  var u=$("url").value.trim();if(!u){toast("Paste a link first.",1);return}
+  var p=detect(u),be=$("be").value.trim().replace(/\/$/,"");
+  if(p==="YouTube"){
+    var yid=youtubeId(u);
+    if(!yid){toast("YouTube link not recognized. Use a watch, youtu.be, Shorts, or live URL.",1);return}
+    $("ytFrame").src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(yid)+"?playsinline=1";
+    $("ytOpen").href="https://www.youtube.com/watch?v="+encodeURIComponent(yid);
+    $("ytPreview").hidden=false;
+    toast("YouTube preview ready. Upload the original video file to edit and export clips.");
+    return;
+  }
+  $("ytPreview").hidden=true;$("ytFrame").src="";
+  if(p==="Direct video"){setSrc(u);return}
+  if(!be){var tb=document.querySelector("#tabs button[data-t=p3]");if(tb&&tb.offsetParent)tb.click();var bi=$("be");bi.scrollIntoView({block:"center"});bi.focus();bi.style.borderColor="var(--ac2)";toast(lang==="ur"?"یہ لنک چلانے کے لیے سرور کا لنک چاہیے۔ نیچے Backend URL کے خانے میں اپنا سرور لنک ڈالیں۔ سرور نہیں ہے تو اپنی ویڈیو فائل ڈالیں۔":"Links from "+(p||"this site")+" need a server. Paste your server link in the Backend URL box (highlighted). No server yet? Load a video file instead.",1);return}
+  try{toast("Resolving link…");var r=await fetch(be+"/api/resolve?url="+encodeURIComponent(u));if(!r.ok)throw new Error(r.status);var j=await r.json();if(!j.stream)throw new Error("no stream");setSrc(j.stream)}
+  catch(e){toast("Backend could not open this link (private, region-locked or server offline).",1)}
+};
+$("drop").onclick=function(){$("file").click()};
+$("file").onchange=function(){if(this.files[0])fromFile(this.files[0])};
+["dragover","dragenter"].forEach(function(n){$("drop").addEventListener(n,function(e){e.preventDefault();$("drop").classList.add("on")})});
+["dragleave","drop"].forEach(function(n){$("drop").addEventListener(n,function(e){e.preventDefault();$("drop").classList.remove("on")})});
+$("drop").addEventListener("drop",function(e){var f=e.dataTransfer.files[0];if(f)fromFile(f)});
+function fromFile(f){if(!/^video\//.test(f.type)){toast("That is not a video file.",1);return}$("ytPreview").hidden=true;$("ytFrame").src="";v.removeAttribute("crossorigin");v.src=URL.createObjectURL(f)}
+v.onloadedmetadata=function(){dur=v.duration;if(!isFinite(dur)){dur=v.seekable.length?v.seekable.end(0):0}tin=0;tout=Math.min(dur,30);if(!tout)tout=dur;draw();toast("Video ready. Drag the handles to choose a clip.")};
+v.onerror=function(){toast("This video cannot be played. Check the link or try another file.",1)};
+v.ontimeupdate=draw;
+
+/* ---------- timeline ---------- */
+function draw(){
+  if(!dur)return;var pc=function(t){return (t/dur*100)+"%"};
+  $("hIn").style.left=pc(tin);$("hOut").style.left=pc(tout);$("sel").style.left=pc(tin);$("sel").style.width=((tout-tin)/dur*100)+"%";$("ph").style.left=pc(v.currentTime);
+  $("tmIn").textContent="In "+fmt(tin);$("tmOut").textContent="Out "+fmt(tout);$("tmLen").textContent="· "+(tout-tin).toFixed(1)+"s";$("tmCur").textContent=fmt(v.currentTime)+" / "+fmt(dur);
+  if(cur>=0&&clips[cur]){clips[cur].s=tin;clips[cur].e=tout}
+}
+function posToTime(ev){var r=$("tl").getBoundingClientRect();return Math.max(0,Math.min(dur,(ev.clientX-r.left)/r.width*dur))}
+function drag(h,isIn){h.onpointerdown=function(e){e.stopPropagation();h.setPointerCapture(e.pointerId);h.onpointermove=function(ev){var t=posToTime(ev);if(isIn)tin=Math.min(t,tout-.2);else tout=Math.max(t,tin+.2);v.currentTime=isIn?tin:tout;draw()};h.onpointerup=function(){h.onpointermove=null;renderClips()}}}
+drag($("hIn"),true);drag($("hOut"),false);
+$("tl").onpointerdown=function(e){if(dur){v.currentTime=posToTime(e)}};
+$("bSetIn").onclick=function(){tin=Math.min(v.currentTime,tout-.2);draw();renderClips()};
+$("bSetOut").onclick=function(){tout=Math.max(v.currentTime,tin+.2);draw();renderClips()};
+$("bBack").onclick=function(){v.currentTime=Math.max(0,v.currentTime-1)};$("bFwd").onclick=function(){v.currentTime=Math.min(dur,v.currentTime+1)};
+[30,60,300].forEach(function(n){$("bL"+n).onclick=function(){if(!dur)return;tout=v.currentTime||dur;tin=Math.max(0,tout-n);draw();renderClips();toast("Selected the last "+n+"s before the playhead.")}});
+$("bPrev").onclick=function(){if(!dur)return;v.currentTime=tin;v.play();var f=function(){if(v.currentTime>=tout){v.pause();v.removeEventListener("timeupdate",f)}};v.addEventListener("timeupdate",f)};
+document.addEventListener("keydown",function(e){if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;var k=e.key.toLowerCase();
+  if(k===" "){e.preventDefault();v.paused?v.play():v.pause()}else if(k==="i")$("bSetIn").click();else if(k==="o")$("bSetOut").click();else if(k==="arrowleft")$("bBack").click();else if(k==="arrowright")$("bFwd").click();else if(k==="a")$("bAdd").click()});
+
+/* ---------- clips ---------- */
+$("bAddE").onclick=function(){$("bAdd").click()};
+$("bExpE").onclick=function(){$("bExp").click()};
+$("bAdd").onclick=function(){if(!dur){toast("Load a video first.",1);return}clips.push({n:"Clip "+(clips.length+1),s:tin,e:tout,caps:$("caps").value});cur=clips.length-1;renderClips()};
+function renderClips(){
+  var box=$("clips");box.innerHTML="";
+  if(!clips.length){var d=document.createElement("div");d.className="empty";d.textContent=T[lang].noClips;box.appendChild(d);return}
+  clips.forEach(function(c,i){
+    var el=document.createElement("div");el.className="clip"+(i===cur?" act":"");
+    var inp=document.createElement("input");inp.value=c.n;inp.oninput=function(){c.n=inp.value};el.appendChild(inp);
+    var m=document.createElement("div");m.className="tm";m.textContent=fmt(c.s)+" → "+fmt(c.e)+" ("+(c.e-c.s).toFixed(1)+"s)";el.appendChild(m);
+    var r=document.createElement("div");r.className="row";
+    [["Open",function(){if(cur>=0&&clips[cur])clips[cur].caps=$("caps").value;cur=i;tin=c.s;tout=c.e;$("caps").value=c.caps||"";v.currentTime=tin;draw();renderClips()}],
+     ["Copy",function(){clips.splice(i+1,0,{n:c.n+" copy",s:c.s,e:c.e,caps:c.caps});renderClips()}],
+     ["↑",function(){if(i>0){clips.splice(i-1,0,clips.splice(i,1)[0]);cur=-1;renderClips()}}],
+     ["Del",function(){clips.splice(i,1);cur=-1;renderClips()}],
+     ["Export",function(){if(cur>=0&&clips[cur])clips[cur].caps=$("caps").value;exportClip(c)}]].forEach(function(b){var x=document.createElement("button");x.className="sm";x.textContent=b[0];x.onclick=b[1];r.appendChild(x)});
+    el.appendChild(r);box.appendChild(el)});
+}
+$("bAI").onclick=async function(){
+  var be=$("be").value.trim().replace(/\/$/,"");if(!be){toast("AI captions need your backend (Whisper). Add its URL in Output.",1);return}
+  try{toast("Transcribing…");var r=await fetch(be+"/api/transcribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({src:v.currentSrc,start:tin,end:tout})});if(!r.ok)throw new Error(r.status);var j=await r.json();$("caps").value=(j.lines||[]).join("\n")}catch(e){toast("Transcription failed. Check your backend.",1)}
+};
+
+/* ---------- export ---------- */
+function parseCaps(txt,len){var ls=txt.split("\n").map(function(s){return s.trim()}).filter(Boolean);var out=[],hasT=ls.length&&ls.every(function(l){return /^\d+(\.\d+)?\s/.test(l)});
+  ls.forEach(function(l,i){if(hasT){var m=l.match(/^(\d+(?:\.\d+)?)\s+(.*)$/);out.push({t:parseFloat(m[1]),x:m[2]})}else out.push({t:i*len/ls.length,x:l})});
+  out.forEach(function(c,i){c.end=i<out.length-1?out[i+1].t:len});return out}
+function dims(){var a=$("ar").value.split(":").map(Number),h=parseInt($("res").value,10),w;
+  if(a[0]<a[1]){w=h;h=Math.round(w*a[1]/a[0])}else{w=Math.round(h*a[0]/a[1])}
+  return [w-(w%2),h-(h%2)]}
+function paint(ctx,W,H,caps,rel){
+  var vw=v.videoWidth,vh=v.videoHeight,mode=$("fit").value;ctx.fillStyle="#000";ctx.fillRect(0,0,W,H);if(!vw)return;
+  if(mode==="blur"){var s=Math.max(W/vw,H/vh);ctx.filter="blur(24px) brightness(.6)";ctx.drawImage(v,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s);ctx.filter="none"}
+  var k=mode==="fill"?Math.max(W/vw,H/vh):Math.min(W/vw,H/vh);ctx.drawImage(v,(W-vw*k)/2,(H-vh*k)/2,vw*k,vh*k);
+  var c=caps.filter(function(c){return rel>=c.t&&rel<c.end})[0];
+  if(c){var fs=Math.round(Math.min(W,H)*parseInt($("csz").value,10)/100*1.1),st=$("cst").value,col=$("ccol").value,pos=$("cpos").value;
+    ctx.font="700 "+fs+"px 'Noto Naskh Arabic','Space Grotesk',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";
+    var y=pos==="t"?H*.14:pos==="m"?H/2:H*.84,words=c.x.split(" "),lines=[],ln="";
+    words.forEach(function(w){var t=ln?ln+" "+w:w;if(ctx.measureText(t).width>W*.88&&ln){lines.push(ln);ln=w}else ln=t});lines.push(ln);
+    lines.forEach(function(l,i){var yy=y+(i-(lines.length-1)/2)*fs*1.25,wd=ctx.measureText(l).width;
+      if(st==="box"){ctx.fillStyle="rgba(0,0,0,.72)";ctx.fillRect(W/2-wd/2-12,yy-fs*.7,wd+24,fs*1.4)}
+      if(st==="neon"){ctx.shadowColor=col;ctx.shadowBlur=fs*.6}
+      if(st!=="min"&&st!=="neon"){ctx.lineWidth=fs*.18;ctx.strokeStyle="#000";ctx.lineJoin="round";ctx.strokeText(l,W/2,yy)}
+      ctx.fillStyle=col;ctx.fillText(l,W/2,yy);ctx.shadowBlur=0})}
+  var wm=$("wm").value;if(wm){ctx.font="600 "+Math.round(W*.032)+"px 'Space Grotesk',sans-serif";ctx.textAlign="right";ctx.fillStyle="rgba(255,255,255,.7)";ctx.fillText(wm,W-W*.03,H*.04+W*.02)}
+}
+async function exportClip(c){
+  if(exporting){toast("An export is already running.",1);return}
+  if(!dur||!v.src){toast("Load a video first.",1);return}
+  if(typeof MediaRecorder==="undefined"){toast("This browser cannot record video. Try Chrome or Edge.",1);return}
+  var cap=v.captureStream||v.mozCaptureStream;if(!cap){toast("This browser cannot capture video. Try Chrome or Edge.",1);return}
+  exporting=true;var d=dims(),cv=$("cv"),ctx=cv.getContext("2d");cv.width=d[0];cv.height=d[1];
+  var len=c.e-c.s,caps=parseCaps(c.caps||"",len);
+  try{
+    v.pause();v.currentTime=c.s;await new Promise(function(r){var t=setTimeout(r,3000);v.addEventListener("seeked",function f(){clearTimeout(t);v.removeEventListener("seeked",f);r()})});
+    var vs=cv.captureStream(30),as=cap.call(v).getAudioTracks();
+    if($("aud").value==="1")as.forEach(function(t){vs.addTrack(t)});
+    var mt=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].filter(function(m){return MediaRecorder.isTypeSupported(m)})[0];
+    var rec=new MediaRecorder(vs,{mimeType:mt,videoBitsPerSecond:d[1]>=1000?8e6:4e6}),chunks=[];rec.ondataavailable=function(e){if(e.data.size)chunks.push(e.data)};
+    var done=new Promise(function(r){rec.onstop=r});
+    $("pg").hidden=false;$("pg").value=0;var wasMuted=v.muted;v.muted=false;rec.start(250);await v.play();
+    await new Promise(function(res){var iv=setInterval(function(){var rel=v.currentTime-c.s;paint(ctx,d[0],d[1],caps,rel);$("pg").value=Math.min(1,rel/len);if(rel>=len||v.ended||v.paused){clearInterval(iv);res()}},33)});
+    v.pause();rec.stop();await done;v.muted=wasMuted;
+    var blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=(c.n||"clip").replace(/[^\w\- ]+/g,"")+".webm";a.textContent="⬇ "+a.download+" ("+(blob.size/1048576).toFixed(1)+" MB)";
+    var h=$("hist");if(h.querySelector(".empty"))h.innerHTML="";h.prepend(a);a.click();toast("Exported "+c.n+".")
+  }catch(e){toast("Export failed. If the video is from another site, the server must allow CORS; otherwise load the file directly.",1)}
+  finally{exporting=false;$("pg").hidden=true}
+}
+$("bExp").onclick=function(){var c=cur>=0&&clips[cur]?clips[cur]:{n:"clip",s:tin,e:tout};c.caps=$("caps").value;exportClip(c)};
+$("bAll").onclick=async function(){if(!clips.length){toast("Add a clip first.",1);return}for(var i=0;i<clips.length;i++){await exportClip(clips[i])}};
+tr();
+if("serviceWorker" in navigator){window.addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}
+})();
+</script>
+</body>
+</html>
